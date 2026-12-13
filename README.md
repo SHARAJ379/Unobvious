@@ -1,0 +1,93 @@
+# Unobvious
+
+A Claude Code skill that challenges your plan before you build it, then helps
+you make it better: fixes for the flaws, unusual feature ideas and a revised
+plan.
+
+## What you get
+
+1. Your plan restated, for you to confirm.
+2. Similar products, their user complaints and the gap left.
+3. Independent advisors: architect, security, user advocate, competitor
+   researcher and simplifier.
+4. A twist round, then the best 3 ideas with a 30-second demo each.
+5. Each flaw marked proven, disproven or unverified, with a fix.
+6. A verdict: build, change or drop. You pick which fixes and ideas to apply.
+7. A revised plan with a week 1 build prompt.
+8. Memory in `.unobvious/`, so later runs review only what changed.
+
+## Install
+
+You need [Claude Code](https://code.claude.com/docs/en/skills). Web search and
+subagents are used when available. There are no scripts or packages.
+
+Windows (PowerShell), for all your projects:
+
+```powershell
+git clone https://github.com/SHARAJ379/Unobvious.git
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse Unobvious\.claude\skills\unobvious "$HOME\.claude\skills\"
+```
+
+macOS or Linux:
+
+```sh
+git clone https://github.com/SHARAJ379/Unobvious.git
+mkdir -p ~/.claude/skills
+cp -r Unobvious/.claude/skills/unobvious ~/.claude/skills/
+```
+
+For one project only, copy the folder to `<project>/.claude/skills/` instead.
+Restart Claude Code if `/unobvious` does not appear. To update, delete the
+copied folder and copy it again.
+
+## Use
+
+```
+/unobvious path/to/plan.md
+/unobvious --quick A CLI that turns meeting notes into tickets
+```
+
+`--quick` runs 2 advisors (user advocate and simplifier) to save tokens.
+
+The skill stops twice: to confirm what it understood, and to ask which fixes
+and ideas you approve. Add `.unobvious/` to your project's `.gitignore`.
+
+## How it differs
+
+Checked on 13 December 2026 by reading each project's README and main skill
+file. Their other files were not opened, and they may have changed since.
+
+- [agent-review-panel](https://github.com/wan-huiyan/agent-review-panel):
+  independent reviewers who debate, then a judge. A deeper review than this
+  one. Its main skill does not describe competitor research or new feature
+  ideas; plan editing is in a companion skill that was not checked.
+- [premortem](https://github.com/b1rdmania/premortem): imagines the plan has
+  failed and writes a revised plan. No web research or memory of past runs
+  described.
+- [abogado-del-diablo](https://github.com/soyenriquerocha/abogado-del-diablo):
+  harsh critique with a fix-first list, and searches for similar failures when
+  web tools exist. No rewritten plan or memory described.
+
+Unobvious puts competitor research, searched ideas, fixes, your approval and
+memory in one flow. Other tools may do this too; this was not a full survey.
+
+## Limits
+
+- **The safety rules are instructions, not an enforced sandbox.** This includes
+  "no network" for throwaway tests. You are shown test code before it runs:
+  read it, and use Claude Code's permission prompts or sandbox settings.
+- All advisors are the same underlying model. They do not see each other's
+  answers, but they can share blind spots. Agreement is not proof.
+- "Not found in my search" means just that. Search is limited and can be
+  regional. Ideas marked "unchecked" were not searched at all.
+- A normal run starts 5 subagents and uses many tokens. Cost has not been
+  measured.
+- "User complaints" are only what search turns up. It does not replace talking
+  to users.
+- Your plan is sent to the model, and generic descriptions of it go into web
+  searches. Do not include secrets.
+
+## Licence
+
+[MIT](LICENSE)
