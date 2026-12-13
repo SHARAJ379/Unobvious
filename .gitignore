@@ -1,0 +1,10 @@
+# Unobvious run data (plans, reports, decisions)
+.unobvious/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+.claude/settings.local.json
