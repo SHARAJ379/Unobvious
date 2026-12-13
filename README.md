@@ -55,8 +55,10 @@ and ideas you approve. Add `.unobvious/` to your project's `.gitignore`.
 
 ## How it differs
 
-Checked on 13 December 2026 by reading each project's README and main skill
-file. Their other files were not opened, and they may have changed since.
+Checked on 13 December 2026 from each project's README and main skill file.
+For agent-review-panel both files are long: only the first part of each was
+read in full and the rest through an automatic summary. Other files were not
+opened, and the projects may have changed since.
 
 - [agent-review-panel](https://github.com/wan-huiyan/agent-review-panel):
   independent reviewers who debate, then a judge. A deeper review than this

@@ -94,12 +94,12 @@ fails twice, report it as missing.
 
 ### Starting an advisor
 
+Read `advisors/_contract.md` and `advisors/<name>.md` in this skill's folder.
 Use the Agent tool (called Task in older versions) with
-`subagent_type: general-purpose` and this prompt, using absolute paths:
-
-> You are the <name> advisor. Read `<skill folder>/advisors/_contract.md`,
-> `<skill folder>/advisors/<name>.md` and `<run folder>/brief.md`, then reply in
-> the format the contract gives.
+`subagent_type: general-purpose`. The prompt is the full text of the contract,
+the role file and `brief.md`, in that order, pasted in so the advisor needs no
+file access. Begin it with "You are the <name> advisor." and end it with
+"Reply in the format the contract gives."
 
 ## 4. Twist round
 
