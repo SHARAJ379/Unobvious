@@ -1,6 +1,6 @@
 """Run /unobvious and a plain prompt on the same plans, blind. See README.md.
 
-    python eval/run.py run plan1.md plan2.md plan3.md
+    python eval/run.py run plan1.md [plan2.md plan3.md]
     python eval/run.py results
 """
 import csv
@@ -115,7 +115,11 @@ def run(files):
         sys.exit("Remove the personal copy of the skill first, so the plain "
                  "run cannot see it.")
     plans = [Path(f).read_text(encoding="utf-8") for f in files]
-    for number, plan in enumerate(plans, 1):
+    numbers_from_names = [Path(f).stem for f in files]
+    if not set(numbers_from_names) <= {"plan1", "plan2", "plan3"}:
+        sys.exit("Name the plan files plan1.md, plan2.md and plan3.md.")
+    for name_, plan in zip(numbers_from_names, plans):
+        number = int(name_[-1])
         out = RUNS / f"plan{number}"
         if out.exists():
             sys.exit(f"{out} exists. Move it away; runs are never overwritten.")
@@ -183,7 +187,7 @@ def results():
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["run"] and len(sys.argv) == 5:
+    if sys.argv[1:2] == ["run"] and len(sys.argv) > 2:
         run(sys.argv[2:])
     elif sys.argv[1:] == ["results"]:
         results()

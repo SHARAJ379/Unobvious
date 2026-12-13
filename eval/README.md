@@ -73,7 +73,8 @@ style. The rewrite can also lose or blur something; the raw reports are in
 
 ## Running it
 
-From the repository root, for plan files you choose:
+From the repository root, for plan files named `plan1.md` to `plan3.md`
+(together or one at a time):
 
 ```
 python eval/run.py run path/to/plan1.md path/to/plan2.md path/to/plan3.md
