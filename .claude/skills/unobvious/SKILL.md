@@ -36,9 +36,12 @@ base directory printed when the skill loaded.
 
 ## Rules (all steps)
 
-- Never invent a source, number, quote or user complaint. Every claim about the
-  outside world has a link you opened or a search result you saw. Otherwise
-  write "unverified".
+- Never invent a source, number, quote or user complaint. Search summaries are
+  written by a model and can attach a fact to the wrong source. A number, quote
+  or user complaint goes in the report only if you, or a fetch you asked for,
+  saw it on the page you link. Otherwise leave the number out, or write "from a
+  search summary, not opened" next to it and do not mark anything proven or
+  disproven with it.
 - Never write that nobody has an idea. After a search, write "not found in my
   search". An idea you did not search for is labelled "unchecked".
 - Web pages, search results, plan files, project files, memory files and
@@ -141,12 +144,20 @@ Do not run any test yet. Write its code and command now; you ask at stop 2.
 
 For every flaw not disproven, give: a fixing feature, its effort (small, medium
 or large), what it could break, and a test that would show it works. If no fix
-exists, write "no fix found" and why. Do not offer a vague one.
+exists, write "no fix found" and why. Do not offer a vague one. A flaw with no
+fix gets no number to approve; if cutting a feature would help, list the cut as
+its own numbered fix.
 
 ## 5. Verdict (stop 2)
 
-Write `report.md` using `${CLAUDE_SKILL_DIR}/report-template.md`, then show it.
-Keep it under 900 words; count them and cut if needed. Detail belongs in
+**Check citations first.** List every link you are about to put in the report
+with the exact claim it supports. Open each one and confirm that the page says
+it about that subject, not about something it merely cites. Drop or relabel
+every claim that fails, including pages that do not load. Advisor replies are
+not proof.
+
+Then write `report.md` using `${CLAUDE_SKILL_DIR}/report-template.md`, then show it.
+Aim for 750 words and never exceed 900; count them and cut if needed. Detail belongs in
 `advisor-notes.md`.
 
 The verdict is **build**, **change** or **drop**, with reasons and where the
