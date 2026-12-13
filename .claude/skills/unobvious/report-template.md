@@ -2,7 +2,7 @@
 
 ```
 # Unobvious: <plan in a few words>
-<date> · <full | quick> · Skipped: <nothing | what and why>
+<date> · <default | full | quick> · Skipped: <nothing | what and why>
 
 ## Verdict: BUILD | CHANGE | DROP
 <2-4 sentences. Say here if the idea already exists.>
@@ -25,8 +25,11 @@ I1. <name> - unique n/5, useful n/5, effort n/5 · <not found in my search | fou
 ## Where the advisors disagreed
 <who said what>
 
+## Proposed tests
+T1. <which flaw> · <what it shows> (code shown below the report)
+
 ## Your call
-Which of F1..Fn and I1..I3 do you approve?
+Which of F1..Fn and I1..I3 do you approve? Which tests may I run?
 ```
 
 # Memory layout (.unobvious/memory.md)

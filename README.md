@@ -6,13 +6,13 @@ plan.
 
 ## What you get
 
-1. Your plan restated, for you to confirm.
+1. Your plan restated, for you to confirm. **First stop.**
 2. Similar products, their user complaints and the gap left.
-3. Independent advisors: architect, security, user advocate, competitor
-   researcher and simplifier.
+3. Independent advisors, run in parallel.
 4. A twist round, then the best 3 ideas with a 30-second demo each.
 5. Each flaw marked proven, disproven or unverified, with a fix.
-6. A verdict: build, change or drop. You pick which fixes and ideas to apply.
+6. A verdict: build, change or drop. You pick fixes, ideas and tests.
+   **Second stop.**
 7. A revised plan with a week 1 build prompt.
 8. Memory in `.unobvious/`, so later runs review only what changed.
 
@@ -46,12 +46,20 @@ copied folder and copy it again.
 ```
 /unobvious path/to/plan.md
 /unobvious --quick A CLI that turns meeting notes into tickets
+/unobvious --full path/to/plan.md
 ```
 
-`--quick` runs 2 advisors (user advocate and simplifier) to save tokens.
+| mode | advisors |
+| --- | --- |
+| default | user advocate, simplifier, competitor researcher |
+| `--full` | those three, plus architect and security |
+| `--quick` | user advocate, simplifier |
 
-The skill stops twice: to confirm what it understood, and to ask which fixes
-and ideas you approve. Add `.unobvious/` to your project's `.gitignore`.
+In a git project the skill adds `.unobvious/` to your `.gitignore`.
+
+**Private plans:** the skill searches the web. It describes your product in
+general terms, but searches may still reveal parts of a private plan. Reply
+"no search" at the first stop to skip them.
 
 ## How it differs
 
@@ -83,12 +91,11 @@ memory in one flow. Other tools may do this too; this was not a full survey.
   answers, but they can share blind spots. Agreement is not proof.
 - "Not found in my search" means just that. Search is limited and can be
   regional. Ideas marked "unchecked" were not searched at all.
-- A normal run starts 5 subagents and uses many tokens. Cost has not been
-  measured.
+- A default run starts 3 subagents and `--full` starts 5. Both use many
+  tokens. See [eval/](eval/README.md) for how this is measured.
 - "User complaints" are only what search turns up. It does not replace talking
   to users.
-- Your plan is sent to the model, and generic descriptions of it go into web
-  searches. Do not include secrets.
+- Your plan is sent to the model. Do not include secrets.
 
 ## Licence
 
