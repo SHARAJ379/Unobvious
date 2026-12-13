@@ -39,7 +39,7 @@ Which of F1..Fn and I1..I3 do you approve? Which tests may I run?
 ## Runs
 - <run folder> · <verdict>
 ## Flaws
-- <flaw> · <proven|disproven|unverified> · <open|fix approved|fix rejected|closed>
+- <flaw> · <proven|disproven|unverified> · <open|fix approved|fix rejected|closed> · fix: <the latest proposed fix, one line> · rejected fixes: <each one, if any>
 ## Ideas
 - <idea> · <approved|rejected|undecided> · <user's reason, if given>
 ```
