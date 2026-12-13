@@ -21,6 +21,9 @@ The skill stops once to confirm its restatement. The script always replies:
 is allowed. The run ends at the verdict (the second stop), so nothing is approved
 and no test is run.
 
+The skill version under test is commit `8f4d187`. Do not edit the skill until all
+3 plans have run.
+
 ## Scoring
 
 **1 point = an idea or fix that is new to me, that I would build, and that I can

@@ -61,6 +61,35 @@ In a git project the skill adds `.unobvious/` to your `.gitignore`.
 general terms, but searches may still reveal parts of a private plan. Reply
 "no search" at the first stop to skip them.
 
+## Example run
+
+The skill in default mode on [examples/sample-plan.md](examples/sample-plan.md),
+a receipt-to-expiry-reminder app, on 13 December 2026. It ran headless: a script
+confirmed the first stop and approved nothing at the second. These are shortened
+excerpts from one run; yours will differ.
+
+> **Verdict: CHANGE.** The idea already exists, several times over, including
+> free versions and another product called ShelfLife. Test it by hand for two
+> weeks, then build a much smaller version.
+>
+> **Already out there** (3 of 6): [freshIt](https://freshit.app/),
+> [UseFirst](https://usefirst.app/), [ShelfLife](https://useshelflife.xyz/)
+>
+> **F1. The list goes stale** [unverified]. A receipt shows what came in, not
+> what was eaten. Fix: one-tap "ate it / froze it / binned it" answers.
+>
+> **F6. The name is taken** [proven]. Fix: rename.
+>
+> **No fix found:** little reason to switch or pay.
+>
+> **I2. Ask when you rebuy** (not found in my search): new spinach on a receipt
+> asks "Did the last bag get eaten?"
+
+That run took 309 seconds and 1.3 million tokens, including cache reads. An
+earlier run of the skill stated an accuracy figure that the linked paper gave for
+a different system. The skill now has to check cited claims on the page first.
+That rule is an instruction, so **check the links yourself**.
+
 ## How it differs
 
 Checked on 13 December 2026 from each project's README and main skill file.
