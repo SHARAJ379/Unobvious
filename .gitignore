@@ -8,3 +8,6 @@
 *.key
 credentials.json
 .claude/settings.local.json
+
+# Evaluation plans, outputs and scores (may be private)
+eval/runs/
