@@ -13,7 +13,8 @@ On each of 3 plans chosen by the person who scores:
 
 Both get a fresh session, the same model, the same effort level and the same
 plan text, in an empty folder outside this repository. Only the skill's folder
-contains the skill. Connected tools (MCP) and the Skill tool are off for both.
+contains the skill. Your user settings, personal skills, connected tools (MCP)
+and the Skill tool are off for both, so no extra advisor model joins in.
 
 The skill stops once to confirm its restatement. The script always replies:
 "Yes, that is correct. Use your best assumption for any open question." Searching

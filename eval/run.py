@@ -39,7 +39,8 @@ def claude(prompt, cwd, extra=()):
         sys.exit("claude was not found on PATH")
     command = [sys.executable, binary] if binary.endswith(".py") else [binary]
     command += ["-p", "--output-format", "json", "--model", MODEL,
-                "--effort", EFFORT, "--strict-mcp-config", *extra]
+                "--effort", EFFORT, "--strict-mcp-config",
+                "--setting-sources", "project,local", *extra]
     env = {k: v for k, v in os.environ.items() if k != "CLAUDECODE"}
     start = time.monotonic()
     done = subprocess.run(command, input=prompt, cwd=cwd, env=env,
@@ -75,6 +76,12 @@ def measure(data, seconds):
 ALLOW = ["--permission-mode", "acceptEdits",
          "--allowedTools", "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Agent",
          "--disallowedTools", "Skill,Bash,PowerShell"]
+
+
+def fresh_folder():
+    """A new empty folder. Resolved, because Claude Code refuses to write to
+    Windows short names such as NAME~1, which the temp path can contain."""
+    return Path(tempfile.mkdtemp(prefix="review-")).resolve()
 
 
 def run_skill(plan, folder):
@@ -120,7 +127,7 @@ def run(files):
             jobs.reverse()
         results = {}
         for name, job in jobs:
-            folder = Path(tempfile.mkdtemp(prefix="review-"))
+            folder = fresh_folder()
             text, numbers = job(plan, folder)
             (sealed / f"{name}-raw.md").write_text(text, encoding="utf-8")
             (sealed / f"{name}-metrics.json").write_text(
@@ -129,7 +136,7 @@ def run(files):
                 sys.exit(f"plan{number}: a permission was denied, so the run is "
                          f"invalid. Move {out} away and run it again.")
             listed, _ = claude(REWRITE + text,
-                               tempfile.mkdtemp(prefix="review-"),
+                               fresh_folder(),
                                ["--tools", ""])
             results[name] = listed["result"]
             print(f"plan{number}: one side finished", flush=True)
