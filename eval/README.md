@@ -15,6 +15,8 @@ Both get a fresh session, the same model, the same effort level and the same
 plan text, in an empty folder outside this repository. Only the skill's folder
 contains the skill. Your user settings, personal skills, connected tools (MCP)
 and the Skill tool are off for both, so no extra advisor model joins in.
+"Same model" means the main session and any advisors. On both sides Claude Code
+also uses a smaller model inside web search and page fetching; it is counted.
 
 The skill stops once to confirm its restatement. The script always replies:
 "Yes, that is correct. Use your best assumption for any open question." Searching
