@@ -49,6 +49,9 @@ Recorded for every run by the script, never estimated.
 - If a value is missing, the script stops and says which. Ask the person scoring
   to read it; do not fill it in.
 
+A run in which Claude Code reports any permission denial is invalid, because one
+side may have been unable to search. It is run again.
+
 ## Blind scoring
 
 Both outputs are rewritten by a separate Claude call, with identical

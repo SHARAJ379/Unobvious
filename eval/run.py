@@ -81,13 +81,20 @@ def run_skill(plan, folder):
     shutil.copytree(SKILL, folder / ".claude" / "skills" / "unobvious")
     (folder / "plan.md").write_text(plan, encoding="utf-8")
     first, t1 = claude("/unobvious plan.md", folder, ALLOW)
+    if list(folder.glob(".unobvious/runs/*/report.md")):
+        sys.exit(f"The skill did not stop at its first stop. See {folder}")
     second, t2 = claude(CONFIRM, folder,
                         [*ALLOW, "--resume", first["session_id"]])
     reports = list(folder.glob(".unobvious/runs/*/report.md"))
     if len(reports) != 1:
         sys.exit(f"The skill wrote {len(reports)} reports, expected 1. "
                  f"Its folder is kept at {folder}")
-    return reports[0].read_text(encoding="utf-8"), measure(second, t1 + t2)
+    if list(folder.glob(".unobvious/runs/*/revised-plan.md")):
+        sys.exit(f"The skill did not stop at its second stop. See {folder}")
+    numbers = measure(second, t1 + t2)
+    numbers["permission_denials"] += len(first.get("permission_denials") or [])
+    numbers["session_id"] = second.get("session_id")
+    return reports[0].read_text(encoding="utf-8"), numbers
 
 
 def run_plain(plan, folder):
@@ -118,6 +125,9 @@ def run(files):
             (sealed / f"{name}-raw.md").write_text(text, encoding="utf-8")
             (sealed / f"{name}-metrics.json").write_text(
                 json.dumps(numbers, indent=2), encoding="utf-8")
+            if numbers["permission_denials"]:
+                sys.exit(f"plan{number}: a permission was denied, so the run is "
+                         f"invalid. Move {out} away and run it again.")
             listed, _ = claude(REWRITE + text,
                                tempfile.mkdtemp(prefix="review-"),
                                ["--tools", ""])
