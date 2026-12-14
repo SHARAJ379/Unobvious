@@ -90,6 +90,24 @@ earlier run of the skill stated an accuracy figure that the linked paper gave fo
 a different system. The skill now has to check cited claims on the page first.
 That rule is an instruction, so **check the links yourself**.
 
+## Time and tokens
+
+Measured on 14 December 2026 on [examples/sample-plan.md](examples/sample-plan.md),
+with Claude Sonnet 5.5 at medium effort, headless, **one run each**. The runs used
+a version with two small changes to memory and the search limit that are not on
+`main` yet. Time is the model's working time up to the second stop, not the time
+you spend answering. Tokens include cache reads.
+
+| run | time | tokens | cost Claude Code reported |
+| --- | --- | --- | --- |
+| `--quick` | 248 s | 1.07 million | $0.86 |
+| default | 302 s | 1.56 million | $1.21 |
+| `--full` | 307 s | 2.04 million | $1.49 |
+| second run, plan unchanged | 125 s | 0.41 million | $0.33 |
+
+Writing the revised plan after you approve took another 30 to 80 seconds. Your
+numbers will differ with your plan, model and search results.
+
 ## How it differs
 
 Checked on 13 December 2026 from each project's README and main skill file.
@@ -120,8 +138,10 @@ memory in one flow. Other tools may do this too; this was not a full survey.
   answers, but they can share blind spots. Agreement is not proof.
 - "Not found in my search" means just that. Search is limited and can be
   regional. Ideas marked "unchecked" were not searched at all.
-- A default run starts 3 subagents and `--full` starts 5. Both use many
-  tokens. See [eval/](eval/README.md) for how this is measured.
+- **A second run may suggest a fix you already rejected.** Memory reliably lists
+  rejected ideas, but has no separate place for rejected fixes.
+- A default run uses 3 advisors and `--full` uses 5. Helpers that check citations
+  add more subagents. All use many tokens; see the table above.
 - "User complaints" are only what search turns up. It does not replace talking
   to users.
 - Your plan is sent to the model. Do not include secrets.
