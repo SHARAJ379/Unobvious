@@ -142,6 +142,8 @@ memory in one flow. Other tools may do this too; this was not a full survey.
   rejected ideas, but has no separate place for rejected fixes.
 - A default run uses 3 advisors and `--full` uses 5. Helpers that check citations
   add more subagents. All use many tokens; see the table above.
+- A test can mark a flaw 'proven' based on an assumption the test made up.
+  Check the test before trusting that label.
 - "User complaints" are only what search turns up. It does not replace talking
   to users.
 - Your plan is sent to the model. Do not include secrets.
