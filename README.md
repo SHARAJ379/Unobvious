@@ -138,7 +138,7 @@ memory in one flow. Other tools may do this too; this was not a full survey.
   answers, but they can share blind spots. Agreement is not proof.
 - "Not found in my search" means just that. Search is limited and can be
   regional. Ideas marked "unchecked" were not searched at all.
-- **A second run may suggest a fix you already rejected.** Memory reliably lists
+- **A second run may suggest a fix you already rejected.** Memory lists
   rejected ideas, but has no separate place for rejected fixes.
 - A default run uses 3 advisors and `--full` uses 5. Helpers that check citations
   add more subagents. All use many tokens; see the table above.
