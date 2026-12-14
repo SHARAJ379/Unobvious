@@ -4,6 +4,9 @@ A Claude Code skill that challenges your plan before you build it, then helps
 you make it better: fixes for the flaws, unusual feature ideas and a revised
 plan.
 
+> **Experimental.** Unobvious has not been shown to do better than one plain
+> prompt. A blind comparison was started and not finished.
+
 ## What you get
 
 1. Your plan restated, for you to confirm. **First stop.**
