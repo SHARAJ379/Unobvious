@@ -68,7 +68,7 @@ saved `plan.md`, then:
 
 - Compare the plan with the saved one. Review only what changed.
 - Re-check every open flaw.
-- Never propose an idea or a fix listed as rejected, or a reworded copy of one.
+- Never propose an idea listed as rejected, or a reworded copy of one.
 - If nothing changed, skip steps 2 and 3 and start step 4 with the open flaws.
 
 Run folder: `.unobvious/runs/<YYYY-MM-DD>-<n>/`. Never overwrite an earlier one.
