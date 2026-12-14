@@ -11,3 +11,4 @@ credentials.json
 
 # Evaluation plans, outputs and scores (may be private)
 eval/runs/
+.aletheore/
